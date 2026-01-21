@@ -1,0 +1,441 @@
+body {
+    font-family: "Prompt", sans-serif;
+    background: linear-gradient(180deg, #d8ecff, #ffe4ef, #fff3d1);
+    margin: 0;
+    color: #4a3b46;
+    overflow-x: hidden;
+  }
+  
+  header {
+    background: linear-gradient(90deg, #a7dbff, #ffc2d1, #ffe9a7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    box-shadow: 0 3px 12px rgba(255, 105, 180, 0.3);
+  }
+  
+  header h1 {
+    color: white;
+    font-size: 1.9em;
+    text-shadow: 0 0 10px rgba(255, 192, 203, 0.8);
+  }
+  
+  nav a {
+    text-decoration: none;
+    color: #4a3b46;
+    margin: 0 10px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+  }
+  nav a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(255,182,193,0.4);
+  }
+  
+  .search-bar { text-align: center; margin: 25px 0; }
+  input[type="text"] {
+    padding: 12px 22px;
+    width: 60%;
+    border: 2px solid #a7dbff;
+    border-radius: 30px;
+    font-size: 1em;
+  }
+  
+  /* Cards */
+  .main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 25px;
+    width: 220px;
+    text-align: center;
+    padding: 12px;
+    border: 3px solid #a7dbff;
+    box-shadow: 0 5px 12px rgba(255, 105, 180, 0.25);
+    transition: 0.3s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-6px) scale(1.03); }
+  .card img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  /* Rules */
+  .rules-section {
+    padding: 40px;
+  }
+  .warning {
+    text-align: center;
+    font-weight: bold;
+    color: #b32d5d;
+    background: linear-gradient(135deg, #fff8fb 0%, #eaf7ff 100%);
+    border: 3px double #ffc2d1;
+    border-radius: 25px;
+    padding: 25px;
+  }
+  .rules-list {
+    background: rgba(255,255,255,0.85);
+    border-radius: 20px;
+    border: 2px dashed #ffc2d1;
+    padding: 25px 30px;
+    list-style: none;
+  }
+  .rules-list li {
+    background: #fffafc;
+    margin: 8px 0;
+    padding: 10px 15px;
+    border-left: 6px solid #a7dbff;
+    border-radius: 12px;
+  }
+  
+  /* ติดต่อ */
+  #contact {
+    padding: 50px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #fff9fc, #eaf8ff);
+    border-top: 3px dashed #ffc2d1;
+  }
+  #contact h2 {
+    font-size: 1.8em;
+    color: #b32d5d;
+    margin-bottom: 20px;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(90deg, #bfe5ff, #ffd3e0);
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #4a3b46;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(255,182,193,0.3);
+    transition: 0.3s;
+  }
+  .contact-links a:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg, #a7dbff, #ffb6c1);
+  }
+  
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 450px;
+    text-align: center;
+  }
+  .modal-content img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+  }
+  
+  /* Buttons */
+.buy-btn {
+  background: linear-gradient(90deg, #ffc2d1, #ffeb99);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #4a3b46;
+  transition: transform 0.1s ease;
+}
+
+.buy-btn:hover {
+  background: linear-gradient(90deg, #ffadc0, #ffe082);
+}
+
+/* เมื่อกดค้าง (active) ให้เล็กลงนิดหนึ่ง */
+.buy-btn:active {
+  transform: scale(0.95);
+}
+
+.close-btn {
+  margin-top: 10px;
+  background: #ddd;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+/* ให้ปุ่ม close ก็เล็กลงตอนกดเช่นกัน */
+.close-btn:active {
+  transform: scale(0.95);
+}
+
+  
+  /* Footer */
+  footer {
+    text-align: center;
+    background: linear-gradient(90deg, #c8e4ff, #ffe6f7, #fff3c4);
+    padding: 25px;
+    border-top: 3px solid #ffc2d1;
+  }
+ /* ปุ่มตะกร้า */
+/* 🛒 ปุ่มตะกร้า (ย้ายไปฝั่งซ้าย แต่โครงสร้างเดิมทุกอย่าง) */
+#cart-icon {
+  position: fixed;
+  top: 70%; /* ตำแหน่งแนวตั้งเท่าเดิม */
+  left: 20px; /* ✅ จาก right → left */
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, #ffc2d1, #ffeb99);
+  padding: 10px 15px;
+  border-radius: 0 25px 25px 0; /* ✅ กลับขอบโค้งอีกฝั่ง */
+  font-weight: bold;
+  color: #4a3b46;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+#cart-icon:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: linear-gradient(90deg, #ffadc0, #ffe082);
+}
+
+#cart-icon:hover {
+  transform: scale(1.1);
+  background: linear-gradient(90deg, #ffadc0, #ffe082);
+}
+.cart-count {
+  background: #ff3b60;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 0.8em;
+  margin-left: 6px;
+}
+
+/* Modal ตะกร้า */
+#cartModal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+#cartModal .cart-content {
+  background: white;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+#cartModal ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+  text-align: left;
+}
+#cartModal li {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: #f8f8f8;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#cartModal button {
+  background: #ffc2d1;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+  color: #4a3b46;
+}
+#cartModal button:hover {
+  background: #ffadc0;
+  transform: scale(1.05);
+}
+
+/* ค้นหา */
+.search-bar input {
+  width: 70%;
+  max-width: 500px;
+  border: 2px solid #a7dbff;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-size: 1em;
+  transition: 0.3s;
+}
+.search-bar input:focus {
+  border-color: #ffc2d1;
+  box-shadow: 0 0 12px rgba(255,182,193,0.6);
+}
+/* 💎 ปรับขนาดการ์ดสินค้าให้เล็กลง */
+.card {
+  width: 220px;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  background: #fff;
+  transition: 0.2s;
+}
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+.card h3 {
+  font-size: 1em;
+  margin: 8px 0 5px;
+}
+.card p {
+  font-size: 0.9em;
+}
+
+/* 💬 ปรับ modal ให้ขนาดเล็กลงและดูสบายตา */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  width: 320px;
+  padding: 15px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content img {
+  width: 85%;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.modal-content h2 {
+  font-size: 1.1em;
+  margin: 6px 0;
+}
+
+.modal-content p {
+  font-size: 0.9em;
+  color: #444;
+}
+
+.buy-btn, .close-btn {
+  font-size: 0.9em;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.buy-btn {
+  background-color: #ffb6c1;
+  color: #333;
+}
+
+.close-btn {
+  background-color: #ddd;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* 🛒 ปรับ modal ตะกร้าให้เล็กลง */
+#cartModal .cart-content {
+  background: #fff;
+  width: 340px;
+  padding: 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+#cartList li {
+  font-size: 0.9em;
+  margin: 6px 0;
+}
+/* 🔽 Modal ตะกร้าให้ต่ำลง */
+#cartModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: flex-end; /* อยู่ด้านล่างของหน้าจอ */
+  padding-bottom: 60px; /* ขยับขึ้นจากขอบล่างนิดนึง */
+  z-index: 1000;
+}
+
+.cart-content {
+  background: #fff;
+  width: 350px;
+  padding: 15px;
+  border-radius: 18px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  text-align: center;
+}
+
+#cartList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  font-size: 0.95em;
+}
+
+#cartList li {
+  margin: 5px 0;
+}
+
+/* 💰 แสดงยอดรวมสินค้า */
+#cartTotal {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d64b78;
+  font-size: 1em;
+}

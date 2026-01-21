@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | Clover Cosplay</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h1>🍀 Clover Cosplay 🍀</h1>
+    <h2>เข้าสู่ระบบสมาชิก</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="อีเมล" required>
+      <input type="password" id="password" placeholder="รหัสผ่าน" required>
+      <button type="submit">เข้าสู่ระบบ</button>
+    </form>
+
+    <p class="link-text">
+      ยังไม่มีบัญชีใช่ไหม?
+      <a href="register.html">สมัครสมาชิก</a>
+    </p>
+
+    <p class="link-text">
+      <a href="clover_cosplay.html">🏠 กลับหน้าแรก</a>
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (!email || !password) {
+        alert("กรุณากรอกข้อมูลให้ครบถ้วน");
+        return;
+      }
+
+      try {
+        // 🔹 เรียก API login backend
+        const res = await fetch("http://localhost:3000/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (data.success) {
+          alert(`ยินดีต้อนรับกลับค่ะ ${data.user.username} 🎉`);
+          // เก็บ token เพื่อเข้าสู่ระบบ
+          localStorage.setItem("user", JSON.stringify(data.user));
+          window.location.href = "clover_cosplay.html";
+        } else {
+          alert("อีเมลหรือรหัสผ่านไม่ถูกต้อง ❌");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ 😢");
+      }
+    });
+  </script>
+</body>
+</html>

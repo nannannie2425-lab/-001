@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>สมัครสมาชิก | Clover Cosplay</title>
+  <link rel="stylesheet" href="register.css" />
+</head>
+<body>
+
+  <div class="register-container">
+    <h1>🍀 Clover Cosplay 🍀</h1>
+    <h2>สมัครสมาชิกครั้งแรก</h2>
+
+    <form id="registerForm" novalidate>
+      <!-- ชื่อผู้ใช้ -->
+      <label for="username">ชื่อผู้ใช้งาน</label>
+      <input type="text" id="username" name="username" placeholder="เช่น clover_user"
+             minlength="3" maxlength="24" required />
+
+      <!-- อีเมล -->
+      <label for="email">อีเมล</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+      <!-- เลขบัตรประชาชน -->
+      <label for="nationalId">เลขบัตรประชาชน (13 หลัก)</label>
+      <input type="text" id="nationalId" name="nationalId" inputmode="numeric"
+             pattern="\\d{13}" placeholder="เช่น 1234567890123" required />
+
+      <!-- อัปโหลดรูปบัตรประชาชน -->
+      <label for="idImage">อัปโหลดรูปบัตรประชาชน (ด้านหน้า)</label>
+      <div class="id-upload">
+        <input type="file" id="idImage" name="idImage" accept="image/*" required />
+        <small>รองรับ .jpg .png .webp ขนาดไม่เกิน 5MB</small>
+        <div class="preview" id="preview">
+          <img id="previewImg" alt="ตัวอย่างรูปบัตร" />
+          <button type="button" id="removeImage" class="remove-btn" aria-label="ลบรูป">ลบรูป</button>
+        </div>
+      </div>
+
+      <!-- รหัสผ่าน -->
+      <label for="password">รหัสผ่าน</label>
+      <input type="password" id="password" name="password"
+             placeholder="อย่างน้อย 8 ตัวอักษร (ตัวพิมพ์เล็ก/ใหญ่ ตัวเลข)"
+             required />
+
+      <!-- ยืนยันรหัสผ่าน -->
+      <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+      <input type="password" id="confirmPassword" name="confirmPassword"
+             placeholder="พิมพ์รหัสผ่านซ้ำอีกครั้ง" required />
+
+      <!-- ตัวชี้วัดความแข็งแรง -->
+      <div class="strength" id="strength">ความแข็งแรงรหัสผ่าน: -</div>
+
+      <!-- ยอมรับเงื่อนไข -->
+      <label class="checkbox">
+        <input type="checkbox" id="agree" required />
+        ฉันยอมรับเงื่อนไขการใช้งานและนโยบายความเป็นส่วนตัว
+      </label>
+
+      <button type="submit" class="submit-btn">สมัครสมาชิก</button>
+
+      <p class="link-text">
+        มีบัญชีอยู่แล้ว? <a href="login.html">เข้าสู่ระบบ</a> |
+        <a href="http://127.0.0.1:5500/clover_cosplay.html">🏠 กลับหน้าแรก</a>
+      </p>
+    </form>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>

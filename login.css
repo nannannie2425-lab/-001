@@ -1,0 +1,78 @@
+body {
+  font-family: "Prompt", sans-serif;
+  background: linear-gradient(180deg, #d8ecff, #ffe4ef, #fff3d1);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #4a3b46;
+}
+
+.login-container {
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 6px 18px rgba(255, 182, 193, 0.4);
+  padding: 40px 50px;
+  text-align: center;
+  width: 340px;
+  border: 3px solid #a7dbff;
+}
+
+h1 {
+  font-size: 1.6em;
+  color: #b32d5d;
+  margin-bottom: 10px;
+}
+
+h2 {
+  color: #4a3b46;
+  margin-bottom: 25px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: 2px solid #a7dbff;
+  border-radius: 20px;
+  outline: none;
+  font-size: 1em;
+  transition: 0.3s;
+}
+input:focus {
+  border-color: #ffc2d1;
+  box-shadow: 0 0 12px rgba(255,182,193,0.5);
+}
+
+button {
+  background: linear-gradient(90deg, #ffc2d1, #ffeb99);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #4a3b46;
+  transition: 0.3s;
+  width: 100%;
+  margin-top: 10px;
+}
+button:hover {
+  background: linear-gradient(90deg, #ffadc0, #ffe082);
+  transform: scale(1.05);
+}
+
+.link-text {
+  margin-top: 15px;
+  font-size: 0.95em;
+}
+
+.link-text a {
+  text-decoration: none;
+  color: #b32d5d;
+  font-weight: bold;
+}
+.link-text a:hover {
+  text-decoration: underline;
+}

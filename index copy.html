@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clover Cosplay | ร้านเช่า-ซื้อขายชุดคอสเพลย์</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🛒 ปุ่มตะกร้า -->
+  <div id="cart-icon">🛒 ตะกร้า <span class="cart-count" id="cartCount">0</span></div>
+<div id="cartModal">
+  <div class="cart-content">
+    <h2>🛒 ตะกร้าสินค้า</h2>
+    <ul id="cartList"></ul>
+    <p id="cartTotal">ยอดรวม: 0 บาท</p>  <!-- ✅ เพิ่มตรงนี้ -->
+    <button onclick="checkout()">✅ ดำเนินการสั่งซื้อ</button>
+    <button onclick="closeCart()">ปิด</button>
+  </div>
+</div>
+
+  <header>
+    <h1>🍀 Clover Cosplay 🍀</h1>
+    <nav>
+      <a href="#rules">กฎการเช่า</a> 
+      <a href="login.html">สมัครสมาชิก</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+  </header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="🔍 ค้นหาชุดคอสเพลย์... (เช่น Miku, Genshin, Kimetsu)">
+  </div>
+
+  <section class="main" id="buy">
+    <div class="card" data-name="เมด pastel maid" data-detail="ชุดเมดพาสเทลสุดน่ารัก สีชมพูฟ้าอ่อน สายหวานเหมาะกับงานคาเฟ่หรือธีมแฟนซี" data-price="1,200บาท" data-img="images/0-1.jpg">
+      <img src="images/0-1.jpg" alt="ชุดพาสเทล">
+      <h3>💗 ชุดพาสเทลเมด 💗</h3>
+      <p>ราคา: 1,200 บาท</p>
+    </div>
+
+    <div class="card" id="rent" data-name="ซากุระ Sakura cosplay" data-detail="ชุดซากุระชมพูพร้อมพร็อพครบชุด เหมาะสำหรับถ่ายคอสหรือธีมโรงเรียนญี่ปุ่น" data-price="เช่า 500 บาท" data-img="images/บิว02.jpg">
+      <img src="images/บิว02.jpg" alt="ชุดเช่า">
+      <h3>🌸 ชุดซากุระชมพู 🌸</h3>
+      <p>เช่าชุด 500 บาท</p>
+    </div>
+
+    <div class="card" id="preorder" data-name="Miku pastel hatsune cosplay" data-detail="พรีออเดอร์ Miku เวอร์ชันพาสเทล สีฟ้าขาวมินต์ สุดน่ารักสำหรับสาวๆ" data-price="เปิดจองถึง 25 ต.ค." data-img="images/บิว03.jpgu">
+      <img src="images/บิว03.jpg" alt="พรีออเดอร์">
+      <h3>🎀 พรีออเดอร์ Miku ver. Pastel 🎀</h3>
+      <p>เปิดจองถึง 25 ต.ค.</p>
+    </div>
+  </section>
+
+  <!-- 🔹 กฎการเช่า -->
+  <section id="rules" class="rules-section">
+    <div class="warning">
+      <span>⚠️📢📢 กฎคับแป้ด แป้ด 📢📢⚠️</span><br>
+      โปรดอ่าน “กฎการเช่าชุด Clover Cosplay” ให้ครบทุกข้อก่อนทำการเช่า / ซื้อ / ขาย<br>
+      เพื่อป้องกันปัญหาที่อาจเกิดขึ้น 💕
+    </div>
+
+    <ol class="rules-list">
+      <li><strong>1.</strong> มีเวลาให้เช่าทั้งหมดนับตั้งแต่ของถึงมือ<br>- เทส/ไพร 3 วัน</li>
+      <li><strong>2.</strong> โอนจองมัดจำแล้วยกเลิกไม่คืนเงินทุกกรณี</li>
+      <li><strong>3.</strong> ใส่เสร็จรบกวนตากผึ่งที่มีลม ทางร้านจะนำกลับมาซักเอง</li>
+      <li><strong>4.</strong> สามารถเซ็ทวิกได้ตามอัธยาศัย แต่ห้ามตัด!</li>
+      <li><strong>5.</strong> ส่งคืนช้า 1 วันตามที่ตกลงไว้ขออนุญาตปรับ 100 บาท<br>(เพราะอาจทำให้คิวกระทบ, ส่งของให้คิวถัดไปล่าช้า)</li>
+      <li><strong>6.</strong> ถ้าทางลูกค้าทำตำหนิที่ไม่สามารถซ่อม/ซักได้ บังคับซื้อ เช่น รอยขาด, เปราะสี</li>
+      <li><strong>7.</strong> ถ้าจับได้ว่าลูกค้าแจ้งใช้เทสแต่นำออกไปไพร ปรับ ×2 ของราคาไพร<br>(เมื่อก้าวขาออกจากบ้านก็ถือว่าเป็นไพร)</li>
+      <li><strong>8.</strong> จัดส่งที่อยู่ตามที่บอกเท่านั้น ห้ามส่งที่อยู่ตามสลิป ถ้าส่งปรับ 200 บาท ❌<br>แม่ค้าต้องไปตามของทางปลายทาง</li>
+      <li><strong>9.</strong> ในกรณีที่ลูกค้าทำพร๊อบหาย ชิ้นส่วนใดชิ้นส่วนนึงหาย ทางเราจะให้ลูกค้าออกค่าใช้จ่ายทำพร๊อพใหม่เองทั้งหมด<br>ถ้าเป็นชิ้นใหญ่ที่เป็นจุดเด่น บังคับซื้อค่ะ!<br>(เพราะสั่งทำเองบางชิ้นมันจะไม่เหมือนกับร้านที่ซื้อมา ทั้งเรื่องสีผ้าและวัสดุ)</li>
+      <li><strong>10.</strong> มีตำหนิเพิ่มเติม ปรับจุดละ 50 - 100 บาท</li>
+      <li><strong>11.</strong> รบกวนแนบบัตรประชาชนเพื่อรับสิทธิ์เช่าชุด</li>
+    </ol>
+  </section>
+
+  <!-- 🔹 ช่องทางติดต่อ -->
+  <section id="contact">
+    <h2>📞 ช่องทางการติดต่อ Clover Cosplay</h2>
+    <p>สามารถติดต่อร้านเพื่อสอบถาม / เช่าชุด / สั่งซื้อ ได้ทุกช่องทางด้านล่างนี้ 💕</p>
+    <div class="contact-links">
+      <a href="https://lin.ee/xxxxxx" target="_blank">💬 LINE Official</a>
+      <a href="https://www.facebook.com/" target="_blank">📘 Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank">📸 Instagram</a>
+    </div>
+  </section>
+
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="">
+      <h2 id="modalName"></h2>
+      <p id="modalDetail"></p>
+      <p><strong id="modalPrice"></strong></p>
+      <button class="buy-btn" onclick="addToCart()">➕ เพิ่มลงตะกร้า</button><br>
+      <button class="close-btn" onclick="closeModal()">ปิด</button>
+    </div>
+  </div>
+  <footer>
+    © 2025 Clover Cosplay — ร้านเช่าและจำหน่ายชุดคอสเพลย์พาสเทล 🍀
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+CloverCosplay\frontend\images\0-1.jpg
+CloverCosplay\frontend\images\บิว03.jpg
+CloverCosplay\frontend\images\บิว02.jpg
+CloverCosplay\frontend\images\ฮู่เต๋า001.jpg
